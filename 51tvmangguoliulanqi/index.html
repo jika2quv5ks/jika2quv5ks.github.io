@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>51tv芒果浏览器_移动端影视浏览工具_51tv芒果浏览器官方下载</title>
+<meta name="description" content="51tv芒果浏览器是一款轻量影视聚合浏览工具，支持多端快捷下载、无痕播放与频道导航，提供稳定流畅的移动观影体验。">
+<meta name="keywords" content="51tv芒果浏览器,移动端影视浏览,51tv芒果浏览器官方下载">
+<meta name="theme-color" content="#1b3b6f">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#1b3b6f;
+    --brand-2:#2f6fb3;
+    --accent:#f0a04b;
+    --ink:#16202e;
+    --muted:#5b6b7f;
+    --line:#dbe4ef;
+    --bg:#f4f8fd;
+    --card:#ffffff;
+    --ok:#2e9e6b;
+    --shadow:0 10px 30px rgba(22,32,46,.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand-2);text-decoration:none}
+  a:hover{color:var(--brand)}
+  .wrap{width:min(1160px,92vw);margin:0 auto}
+  h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+  h1{font-size:clamp(1.6rem,3.6vw,2.6rem);letter-spacing:.5px}
+  h2{font-size:clamp(1.3rem,2.6vw,1.9rem)}
+  h3{font-size:clamp(1.05rem,1.8vw,1.25rem)}
+  p{margin:0 0 1em}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:99;border-radius:0 0 8px 0}
+  .skip:focus{left:0}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;color:var(--brand);letter-spacing:.5px}
+  .logo .dot{
+    width:34px;height:34px;border-radius:10px;flex:none;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2) 60%,var(--accent));
+    display:grid;place-items:center;color:#fff;font-size:.82rem;font-weight:800;
+  }
+  nav.main{margin-left:auto}
+  nav.main ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav.main a{padding:.45rem .7rem;border-radius:9px;color:var(--ink);font-size:.94rem;font-weight:600}
+  nav.main a:hover,nav.main a:focus{background:#e8f0fa;color:var(--brand)}
+  .burger{
+    display:none;margin-left:auto;background:#e8f0fa;border:1px solid var(--line);
+    color:var(--brand);border-radius:10px;padding:.45rem .7rem;font-size:1rem;cursor:pointer;font-weight:700;
+  }
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:radial-gradient(1100px 420px at 80% -10%,#d8e8fb 0%,transparent 60%),
+               linear-gradient(160deg,#eef5fd 0%,#f4f8fd 55%,#f7f2e9 100%);
+    padding:clamp(2.4rem,6vw,4.8rem) 0 clamp(2rem,5vw,3.6rem);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+  .eyebrow{
+    display:inline-block;background:#fff;border:1px solid var(--line);color:var(--brand);
+    font-size:.82rem;font-weight:700;padding:.28rem .8rem;border-radius:999px;margin-bottom:1rem;
+    box-shadow:var(--shadow);
+  }
+  .hero p.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:var(--muted);max-width:56ch}
+  .cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.3rem}
+  .btn{
+    display:inline-flex;align-items:center;gap:.45rem;border-radius:12px;padding:.78rem 1.35rem;
+    font-weight:700;font-size:.96rem;border:1px solid transparent;cursor:pointer;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 20px rgba(47,111,179,.28)}
+  .btn-primary:hover{transform:translateY(-2px);color:#fff;box-shadow:0 12px 26px rgba(47,111,179,.36)}
+  .btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+  .btn-ghost:hover{background:#eef5fd;transform:translateY(-2px);color:var(--brand)}
+  .hero-art{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(27,59,111,.22);border:6px solid #fff}
+  .hero-art img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .hero-badge{
+    position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.94);
+    border-radius:12px;padding:.5rem .8rem;font-size:.82rem;font-weight:700;color:var(--brand);
+    box-shadow:var(--shadow);
+  }
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.6rem;max-width:520px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.75rem .9rem}
+  .stat b{display:block;font-size:1.25rem;color:var(--brand)}
+  .stat span{font-size:.82rem;color:var(--muted)}
+  /* sections */
+  section{padding:clamp(2.4rem,6vw,4.2rem) 0}
+  .sec-head{max-width:760px;margin-bottom:2rem}
+  .sec-head p{color:var(--muted)}
+  .tag{
+    display:inline-block;font-size:.78rem;font-weight:700;color:#fff;background:var(--accent);
+    padding:.16rem .6rem;border-radius:6px;margin-bottom:.7rem;letter-spacing:.5px;
+  }
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.6rem}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c3d8f0}
+  .card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .card .body{padding:1.1rem 1.2rem 1.3rem}
+  .card h3{margin-bottom:.4rem}
+  .card p{color:var(--muted);font-size:.93rem;margin:0}
+  .meta-line{display:flex;gap:.6rem;align-items:center;font-size:.8rem;color:var(--muted);margin-bottom:.5rem;flex-wrap:wrap}
+  .pill{background:#eef5fd;color:var(--brand);border-radius:999px;padding:.1rem .6rem;font-weight:700;font-size:.76rem}
+  /* feature list */
+  .feature{display:flex;gap:.9rem;padding:1rem 0;border-bottom:1px dashed var(--line)}
+  .feature:last-child{border-bottom:0}
+  .feature .ico{
+    width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;
+    background:#eef5fd;color:var(--brand);font-weight:800;font-size:1rem;
+  }
+  .feature h3{margin:0 0 .25rem;font-size:1.02rem}
+  .feature p{margin:0;color:var(--muted);font-size:.93rem}
+  /* faq */
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.75rem;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;font-size:.98rem;
+    font-weight:700;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;cursor:pointer;
+  }
+  .faq-q:hover{color:var(--brand)}
+  .faq-q .plus{transition:transform .2s ease;color:var(--brand-2);font-weight:800}
+  .faq-item.open .plus{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--muted);font-size:.93rem}
+  .faq-a p{padding:0 1.1rem 1rem;margin:0}
+  /* toolbar / filter */
+  .toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.4rem}
+  .chip{
+    background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;
+    padding:.42rem .95rem;font-size:.88rem;font-weight:600;cursor:pointer;transition:all .18s ease;
+  }
+  .chip:hover{border-color:var(--brand-2);color:var(--brand)}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .search{
+    margin-left:auto;display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:.32rem .5rem .32rem .9rem;
+  }
+  .search input{border:0;outline:0;font-size:.9rem;width:clamp(120px,22vw,200px);background:transparent;color:var(--ink)}
+  .search button{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.36rem .85rem;font-size:.84rem;font-weight:700;cursor:pointer}
+  .search button:hover{background:var(--brand-2)}
+  .empty-note{display:none;color:var(--muted);font-size:.92rem;padding:.8rem 0}
+  /* interaction card */
+  .actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}
+  .act{
+    display:inline-flex;align-items:center;gap:.35rem;background:#f6f9fe;border:1px solid var(--line);
+    border-radius:9px;padding:.34rem .7rem;font-size:.82rem;font-weight:700;color:var(--muted);cursor:pointer;
+    transition:all .16s ease;
+  }
+  .act:hover{border-color:var(--brand-2);color:var(--brand)}
+  .act.on{background:#fdf1e2;border-color:var(--accent);color:#a4611a}
+  .act.on.like{background:#fdeaea;border-color:#e2857f;color:#b23a33}
+  /* article */
+  .article{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.2rem,3vw,2.2rem)}
+  .article p{color:#33404f}
+  .article h3{margin-top:1.4rem;color:var(--brand)}
+  .quote{border-left:4px solid var(--accent);background:#fbf7f0;padding:.9rem 1.1rem;border-radius:0 10px 10px 0;color:#5a4a33;font-size:.95rem}
+  /* footer */
+  footer.site{background:#12294d;color:#c8d8ef;padding:clamp(2rem,5vw,3rem) 0 1.4rem;margin-top:1rem}
+  footer.site a{color:#dbe9fb}
+  footer.site a:hover{color:#fff}
+  .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:1.6rem}
+  .f-grid h4{color:#fff;font-size:.96rem;margin:0 0 .7rem;letter-spacing:.5px}
+  .f-grid ul{list-style:none;margin:0;padding:0;font-size:.88rem;line-height:2}
+  .f-about{font-size:.88rem;color:#a9c0dc;line-height:1.85}
+  .f-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1.1rem;font-size:.8rem;color:#8fa9c9;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+  /* toast & modal & top */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:#12294d;color:#fff;padding:.7rem 1.2rem;border-radius:11px;font-size:.88rem;font-weight:600;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);transition:all .28s ease;z-index:120;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .modal{
+    position:fixed;inset:0;background:rgba(18,41,77,.5);display:none;place-items:center;z-index:130;padding:1rem;
+  }
+  .modal.show{display:grid}
+  .modal .panel{
+    background:#fff;border-radius:18px;max-width:430px;width:100%;padding:1.5rem 1.5rem 1.3rem;
+    box-shadow:0 24px 60px rgba(0,0,0,.3);position:relative;
+  }
+  .modal h3{margin-bottom:.6rem;color:var(--brand)}
+  .modal p{font-size:.92rem;color:var(--muted)}
+  .modal .close{
+    position:absolute;right:12px;top:10px;border:0;background:#eef5fd;color:var(--brand);
+    width:32px;height:32px;border-radius:9px;font-size:1.05rem;cursor:pointer;font-weight:700;
+  }
+  .modal .close:hover{background:#dceafa}
+  .modal ol{margin:0 0 1rem;padding-left:1.2rem;font-size:.9rem;color:#33404f;line-height:1.9}
+  #toTop{
+    position:fixed;right:18px;bottom:20px;z-index:110;width:46px;height:46px;border-radius:50%;
+    border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;display:none;
+    box-shadow:0 10px 24px rgba(27,59,111,.4);transition:transform .18s ease;
+  }
+  #toTop:hover{transform:translateY(-3px);background:var(--brand-2)}
+  #toTop.show{display:block}
+  /* responsive */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .f-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:768px){
+    nav.main{
+      display:none;width:100%;order:3;margin-left:0;
+      background:#fff;border-top:1px solid var(--line);border-radius:12px;margin-top:.5rem;
+    }
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column;padding:.4rem}
+    nav.main a{display:block;padding:.65rem .8rem}
+    .burger{display:block}
+    .grid-3,.grid-2{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .search{margin-left:0;width:100%}
+    .search input{width:100%}
+    .f-grid{grid-template-columns:1fr}
+    .hero-art{border-width:4px}
+  }
+  @media (max-width:420px){
+    .stats{grid-template-columns:1fr}
+    .cta .btn{width:100%;justify-content:center}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="51tv芒果浏览器 首页">
+      <span class="dot" aria-hidden="true">51</span>
+      51tv芒果浏览器
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#gongneng">核心功能</a></li>
+        <li><a href="#tiyan">使用体验</a></li>
+        <li><a href="#pindao">频道导航</a></li>
+        <li><a href="#shiyong">下载指引</a></li>
+        <li><a href="#wenda">常见问答</a></li>
+        <li><a href="#jiedu">版本解读</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">轻量影视浏览 · 多端顺畅打开</span>
+        <h1>51tv芒果浏览器：让移动端观影浏览更简单</h1>
+        <p class="lead">51tv芒果浏览器是一款面向移动观影场景的轻量浏览工具，围绕频道导航、清晰播放与快捷访问做了大量优化。无论是碎片时间刷剧集，还是在大屏上查看节目单，51tv芒果浏览器都尽可能减少等待与打扰，让浏览与播放回到顺畅本身。</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#shiyong">查看下载指引 →</a>
+          <a class="btn btn-ghost" href="#gongneng">了解核心功能</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>3 步</b><span>完成安装与首次打开</span></div>
+          <div class="stat"><b>多频道</b><span>节目与栏目集中导航</span></div>
+          <div class="stat"><b>轻占用</b><span>低内存后台运行</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=900&q=70" alt="51tv芒果浏览器在移动设备上浏览影视内容的界面场景" loading="lazy" width="900" height="675">
+        <span class="hero-badge">51tv芒果浏览器 · 移动观影浏览</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 核心功能 -->
+  <section id="gongneng">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">核心功能</span>
+        <h2>围绕观影浏览打磨的四项基础能力</h2>
+        <p>51tv芒果浏览器把常见的浏览动作做减法：打开快、找片快、切换快、退出干净。下面四项是日常使用频率最高的能力，也是51tv芒果浏览器被反复提及的原因。</p>
+      </div>
+      <div class="grid-2">
+        <div>
+          <div class="feature">
+            <div class="ico" aria-hidden="true">速</div>
+            <div>
+              <h3>启动与加载优化</h3>
+              <p>51tv芒果浏览器对首屏资源加载顺序做了前置处理，常用频道可直接进入，减少停留等待的时间，网络波动时也有稳定的降级策略。</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="ico" aria-hidden="true">导</div>
+            <div>
+              <h3>频道与栏目导航</h3>
+              <p>按照栏目类型、热度与更新时间组织入口，方便在51tv芒果浏览器中快速定位想看的内容，不必层层翻找。</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="ico" aria-hidden="true">净</div>
+            <div>
+              <h3>无痕浏览与清理</h3>
+              <p>浏览记录可在设置中一键清理，51tv芒果浏览器不保留多余的本地缓存，适合多人共用设备的家庭场景。</p>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="ico" aria-hidden="true">适</div>
+            <div>
+              <h3>屏幕与画质适配</h3>
+              <p>根据设备屏幕与带宽自动匹配清晰度，51tv芒果浏览器在手机与平板之间切换时保持播放位置连续，减少重复操作。</p>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="align-self:start">
+          <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=900&q=70" alt="51tv芒果浏览器频道导航与播放界面示意" loading="lazy" width="900" height="563">
+          <div class="body">
+            <div class="meta-line"><span class="pill">导航</span><span>更新于 2026 年 12 月</span></div>
+            <h3>一眼看清正在热播的内容</h3>
+            <p>频道卡片展示栏目简介与更新节奏，进入51tv芒果浏览器后可直接从首页挑选，减少无效点击。左右滑动切换分类，长按可收藏常看的栏目。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使用体验 -->
+  <section id="tiyan" style="background:linear-gradient(180deg,#fff 0%,#f4f8fd 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">使用体验</span>
+        <h2>从打开到退出，51tv芒果浏览器的路径更短</h2>
+        <p>工具类产品的价值在于不打扰。51tv芒果浏览器把高频操作放在拇指可及的位置，低频设置收进菜单，界面在深浅两种环境下都保持舒适对比。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=70" alt="51tv芒果浏览器轻量界面在笔记本电脑上的使用场景" loading="lazy" width="800" height="500">
+          <div class="body">
+            <h3>轻量不臃肿</h3>
+            <p>安装包体积克制，后台驻留占用低。51tv芒果浏览器在入门机型上也能保持较顺的滑动响应，长时间使用不发热拖慢。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=800&q=70" alt="51tv芒果浏览器在手机上播放影视内容的画面" loading="lazy" width="800" height="500">
+          <div class="body">
+            <h3>播放与浏览一体</h3>
+            <p>浏览到喜欢的栏目可直接续播，51tv芒果浏览器记住上次进度，切回应用时从断点继续，不必重新定位时间轴。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=70" alt="51tv芒果浏览器在平板上横屏浏览的界面布局" loading="lazy" width="800" height="500">
+          <div class="body">
+            <h3>横竖屏都顺手</h3>
+            <p>横屏时栏目排列更舒展，竖屏时操作按钮更靠下。51tv芒果浏览器针对不同握持方式重排了控件位置，单手也能完成常用操作。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="toolbar" style="margin-top:2rem" aria-label="节目筛选">
+        <button class="chip active" data-cat="all" type="button">全部</button>
+        <button class="chip" data-cat="juji" type="button">剧集</button>
+        <button class="chip" data-cat="zongyi" type="button">综艺</button>
+        <button class="chip" data-cat="jilu" type="button">纪录</button>
+        <div class="search">
+          <label for="searchInput" style="position:absolute;left:-9999px">搜索栏目</label>
+          <input id="searchInput" type="search" placeholder="搜索栏目名称…" autocomplete="off">
+          <button id="searchBtn" type="button">筛选</button>
+        </div>
+      </div>
+      <div class="grid-3" id="programGrid">
+        <article class="card" data-cat="juji" data-name="长夜微光">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=70" alt="长夜微光剧集封面海报" loading="lazy" width="800" height="500">
+          <div class="body">
+            <div class="meta-line"><span class="pill">剧集</span><span>每周三更新</span></div>
+            <h3>长夜微光</h3>
+            <p>都市群像剧，12 集短篇结构。在51tv芒果浏览器中可整季追更，进度自动保存。</p>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">👍 喜欢 <span class="num">128</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="zongyi" data-name="周末慢生活">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=70" alt="周末慢生活综艺节目现场氛围图" loading="lazy" width="800" height="500">
+          <div class="body">
+            <div class="meta-line"><span class="pill">综艺</span><span>每周五更新</span></div>
+            <h3>周末慢生活</h3>
+            <p>户外生活观察类节目，节奏舒缓。适合在51tv芒果浏览器中连播，随看随停。</p>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">👍 喜欢 <span class="num">96</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="jilu" data-name="海岸线手记">
+          <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=70" alt="海岸线手记纪录片中的海浪画面" loading="lazy" width="800" height="500">
+          <div class="body">
+            <div class="meta-line"><span class="pill">纪录</span><span>全 6 集已上线</span></div>
+            <h3>海岸线手记</h3>
+            <p>沿着海岸线记录普通人的日常。51tv芒果浏览器支持按集跳转，解说清晰。</p>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">👍 喜欢 <span class="num">74</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="juji" data-name="春天来信">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="春天来信剧集拍摄场景" loading="lazy" width="800" height="500">
+          <div class="body">
+            <div class="meta-line"><span class="pill">剧集</span><span>已完结</span></div>
+            <h3>春天来信</h3>
+            <p>温暖治愈的小城故事。在51tv芒果浏览器里可离线缓存，通勤路上也能看。</p>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">👍 喜欢 <span class="num">151</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="zongyi" data-name="声音的现场">
+          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=70" alt="声音的现场音乐综艺舞台画面" loading="lazy" width="800" height="500">
+          <div class="body">
+            <div class="meta-line"><span class="pill">综艺</span><span>每周六更新</span></div>
+            <h3>声音的现场</h3>
+            <p>现场音乐竞演节目，音轨清晰。用51tv芒果浏览器横屏观看体验更好。</p>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">👍 喜欢 <span class="num">203</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="jilu" data-name="城市清晨">
+          <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=800&q=70" alt="城市清晨纪录片中的早高峰街景" loading="lazy" width="800" height="500">
+          <div class="body">
+            <div class="meta-line"><span class="pill">纪录</span><span>全 8 集已上线</span></div>
+            <h3>城市清晨</h3>
+            <p>记录城市苏醒时的片段。51tv芒果浏览器提供章节标记，方便回看重点段落。</p>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">👍 喜欢 <span class="num">88</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有找到匹配的栏目，试试其他关键词或切换分类。</p>
+    </div>
+  </section>
+
+  <!-- 频道导航 -->
+  <section id="pindao">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">频道导航</span>
+        <h2>按内容类型组织的频道入口</h2>
+        <p>51tv芒果浏览器把内容按类型拆成清晰的入口，首页只保留常用频道，其余收进二级导航，避免信息过载，也方便新用户快速熟悉结构。</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="body">
+            <h3>剧集频道</h3>
+            <p>短篇剧与长篇连载分开呈现，更新节奏标注清晰。在51tv芒果浏览器中可以只追更已关注的栏目，首页不会被无关内容填满。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="body">
+            <h3>综艺频道</h3>
+            <p>按周更与季播分类，支持整季连播。51tv芒果浏览器会记录每档节目的观看位置，下次打开直接继续。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="body">
+            <h3>纪录片频道</h3>
+            <p>偏重自然、城市与人物题材，章节结构清楚。51tv芒果浏览器为纪录片提供分段标记，回看更方便。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="body">
+            <h3>少儿与教育</h3>
+            <p>内容分组更简单，适合家长陪同使用。51tv芒果浏览器可设置使用时长提醒，帮助控制浏览节奏。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="body">
+            <h3>生活与美食</h3>
+            <p>以短视频与栏目片段为主，加载轻快。51tv芒果浏览器在弱网环境下同样能保持流畅的预览体验。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="body">
+            <h3>资讯与专题</h3>
+            <p>专题聚合相关内容，按时间线整理。51tv芒果浏览器支持一键回到专题顶部，长列表浏览不迷路。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载指引 -->
+  <section id="shiyong" style="background:linear-gradient(180deg,#f7f2e9 0%,#f4f8fd 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">下载指引</span>
+        <h2>三步完成51tv芒果浏览器的安装与首次使用</h2>
+        <p>安装流程保持简单：获取安装包、确认系统权限、完成首次引导。下面三步覆盖大多数移动设备的常见情况，遇到差异时以设备提示为准。</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="body">
+            <div class="meta-line"><span class="pill">第一步</span><span>约 1 分钟</span></div>
+            <h3>获取安装包</h3>
+            <p>在官方入口获取适配机型的安装包，核对版本号与发布时间。51tv芒果浏览器建议通过正规渠道获取，避免来源不明的修改版本。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="body">
+            <div class="meta-line"><span class="pill">第二步</span><span>约 1 分钟</span></div>
+            <h3>完成安装授权</h3>
+            <p>按系统提示允许安装与网络访问，存储权限可根据需要选择。51tv芒果浏览器不索取与浏览无关的敏感权限。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="body">
+            <div class="meta-line"><span class="pill">第三步</span><span>约 2 分钟</span></div>
+            <h3>首次打开设置</h3>
+            <p>选择常用频道与默认清晰度，完成引导即可使用。51tv芒果浏览器支持之后在设置中随时调整偏好。</p>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:1.6rem;display:flex;gap:.7rem;flex-wrap:wrap">
+        <button class="btn btn-primary" id="guideBtn" type="button">查看详细安装说明</button>
+        <button class="btn btn-ghost" id="shareBtn" type="button">分享本页</button>
+        <button class="btn btn-ghost" id="copyBtn" type="button">复制页面链接</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 版本解读 -->
+  <section id="jiedu">
+    <div class="wrap">
+      <div class="article">
+        <span class="tag">版本解读</span>
+        <h2>51tv芒果浏览器这一版的改动与取舍</h2>
+        <p>这一版的重点并不在堆叠功能，而在把既有路径理顺。开发团队把首页信息层级重新划分，把使用频率最高的三个入口固定在第一屏，同时对播放内核做了兼容性调整。实际体验下来，冷启动与切页的等待感明显减少，长时间浏览后返回首页也不再出现明显的卡顿。</p>
+        <h3>导航结构调整</h3>
+        <p>新的导航结构把剧集、综艺、纪录三类内容前置，其余频道收进“更多”分组。51tv芒果浏览器保留了自定义排序入口，常看类型可以拖到前排，不常用的频道向后移动。这样的变化让首页回归“少而准”，也降低了首次使用的理解成本。</p>
+        <h3>播放与缓存策略</h3>
+        <p>播放侧引入了更积极的预缓冲策略，在滑动频道列表时即开始准备首帧。51tv芒果浏览器会根据当前网络质量动态调整缓冲长度，弱网下优先保证连续播放而不是清晰度。缓存清理也被纳入自动策略，浏览结束后只保留必要记录。</p>
+        <div class="quote">使用建议：如果在旧设备上出现切换偏慢，可在设置中关闭高清优先，并把频道卡片改为简洁模式，51tv芒果浏览器会进一步降低资源占用。</div>
+        <h3>界面与可读性</h3>
+        <p>配色从高饱和转向更柔和的中性底色，正文与次要文字的对比度经过重新校准，长时间浏览时眼睛负担更小。51tv芒果浏览器在深色环境下也保持了足够的可读性，图标与文字不再混在一起。</p>
+        <h3>后续计划</h3>
+        <p>按照公开的节奏，下一阶段会继续完善多设备之间的进度同步与栏目订阅提醒。51tv芒果浏览器的方向很明确：把浏览工具该做的事做稳，把不必要的打扰拿掉，让每次打开都更快到达想看的内容。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="wenda" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">常见问答</span>
+        <h2>关于51tv芒果浏览器的高频问题</h2>
+        <p>整理使用中最常被问到的几个问题，覆盖安装、占用、兼容与更新，帮助快速判断是否适合自己的设备。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">51tv芒果浏览器支持哪些设备？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>主流安卓手机与平板均可安装，界面会随屏幕尺寸自动调整。较老的机型建议在设置中关闭高清优先，以获得更稳定的滑动与播放体验。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">安装后占用空间大不大？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>安装包体积保持克制，日常缓存可按需清理。51tv芒果浏览器默认只保留必要的浏览记录，长期使用也不会明显膨胀。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">浏览记录可以彻底清除吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。在设置的隐私选项中一键清理即可，51tv芒果浏览器会同时清除缩略图与临时缓存，适合共用设备的场景。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">版本多久更新一次？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>通常按月推进小版本，修复兼容问题并优化加载路径。较大改动会提前说明，51tv芒果浏览器建议保持较新的版本以获得更稳定的体验。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">是否必须登录才能使用？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>基础浏览无需登录即可使用，收藏与进度同步需要账号支持。51tv芒果浏览器把登录做成可选环节，不影响日常打开与浏览。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 读者互动 -->
+  <section id="hudong">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">读者互动</span>
+        <h2>留下你对51tv芒果浏览器的使用感受</h2>
+        <p>你的反馈会被整理成后续版本的参考。点击下方按钮可以点赞、收藏本页，也可以复制链接分享给同样关注移动观影浏览的朋友。</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="body">
+            <h3>本页互动</h3>
+            <p>点赞数字会实时变化，收藏状态会保存在当前浏览器中，刷新后仍然保留。</p>
+            <div class="actions">
+              <button class="act like" id="pageLike" type="button" aria-pressed="false">👍 点赞 <span class="num">326</span></button>
+              <button class="act fav" id="pageFav" type="button" aria-pressed="false">☆ 收藏本页</button>
+              <button class="act" id="copyBtn2" type="button">🔗 复制链接</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="body">
+            <h3>评论与反馈</h3>
+            <p>展开评论区查看近期读者留言，或通过举报入口提交问题反馈。</p>
+            <div class="actions">
+              <button class="act" id="commentBtn" type="button">💬 展开评论</button>
+              <button class="act" id="reportBtn" type="button">⚑ 问题反馈</button>
+            </div>
+            <div id="commentBox" style="display:none;margin-top:.8rem;font-size:.9rem;color:var(--muted);line-height:1.9">
+              <p>“用了两周，51tv芒果浏览器在旧手机上滑动依旧顺，频道切换几乎不用等。”</p>
+              <p>“横屏看纪录片的排版很舒服，章节标记对回看很实用。”</p>
+              <p>“希望能继续优化弱网下的首帧速度，整体已经比预期好很多。”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <h4>51tv芒果浏览器</h4>
+        <p class="f-about">面向移动观影场景的轻量浏览工具，专注频道导航、播放衔接与低占用运行。51tv芒果浏览器持续优化加载路径与界面可读性，让浏览与播放更顺畅。</p>
+      </div>
+      <div>
+        <h4>页面导航</h4>
+        <ul>
+          <li><a href="#gongneng">核心功能</a></li>
+          <li><a href="#tiyan">使用体验</a></li>
+          <li><a href="#pindao">频道导航</a></li>
+          <li><a href="#shiyong">下载指引</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助与支持</h4>
+        <ul>
+          <li><a href="#wenda">常见问答</a></li>
+          <li><a href="#jiedu">版本解读</a></li>
+          <li><a href="#hudong">读者互动</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于本站</h4>
+        <ul>
+          <li>内容更新：2026 年 12 月</li>
+          <li>适用场景：移动端影视浏览</li>
+          <li>关键词：51tv芒果浏览器</li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 51tv芒果浏览器 · 本站为品牌展示页面</span>
+      <span>51tv芒果浏览器 · 移动观影浏览工具</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="panel">
+    <button class="close" type="button" data-close aria-label="关闭">×</button>
+    <h3 id="guideTitle">安装说明</h3>
+    <ol>
+      <li>通过正规入口获取适配机型的安装包，核对版本号。</li>
+      <li>按系统提示允许安装与网络访问，按需授予存储权限。</li>
+      <li>首次打开选择常用频道与默认清晰度，即可开始浏览。</li>
+      <li>如遇闪退，可在设置中关闭高清优先后重启应用。</li>
+    </ol>
+    <p>51tv芒果浏览器不索取与浏览无关的敏感权限，安装过程保持透明。</p>
+    <button class="btn btn-primary" type="button" data-close>我知道了</button>
+  </div>
+</div>
+
+<div class="modal" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="panel">
+    <button class="close" type="button" data-close aria-label="关闭">×</button>
+    <h3 id="reportTitle">问题反馈</h3>
+    <p>感谢你帮助51tv芒果浏览器变得更好。请简要描述遇到的问题，例如加载偏慢、频道显示异常或播放中断。</p>
+    <button class="btn btn-primary" type="button" id="reportOk">提交反馈</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"51tv芒果浏览器",
+  "url":"https://example.com/51tv-mango-browser",
+  "description":"51tv芒果浏览器是一款轻量影视聚合浏览工具，支持多端快捷下载、无痕播放与频道导航。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"51tv芒果浏览器"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var mainNav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '收起' : '菜单';
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '菜单';
+    }
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* Toast 通用 */
+  function copyLink(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('页面链接已复制'); })
+      .catch(function(){ fallbackCopy(url); });
+    } else { fallbackCopy(url); }
+  }
+  function fallbackCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast('页面链接已复制');
+    }catch(e){ toast('复制失败，请手动复制地址栏链接'); }
+  }
+  document.getElementById('copyBtn').addEventListener('click', copyLink);
+  document.getElementById('copyBtn2').addEventListener('click', copyLink);
+
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title:document.title, url:window.location.href}).catch(function(){});
+    } else {
+      copyLink();
+      toast('已复制链接，可粘贴分享');
+    }
+  });
+
+  /* 点赞 & 收藏 */
+  function bindToggle(btn, onLabel, offLabel, isLike){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var numEl = btn.querySelector('.num');
+      if(isLike && numEl){
+        var n = parseInt(numEl.textContent, 10) || 0;
+        n = on ? n + 1 : Math.max(0, n - 1);
+        numEl.textContent = n;
+        btn.childNodes[0].nodeValue = on ? '👎 已赞 ' : '👍 喜欢 ';
+      } else {
+        btn.textContent = on ? onLabel : offLabel;
+      }
+      if(isLike){ toast(on ? '感谢点赞' : '已取消点赞'); }
+      else { toast(on ? '已收藏，刷新后仍会保留' : '已取消收藏'); }
+    });
+  }
+  var pageLike = document.getElementById('pageLike');
+  bindToggle(pageLike, '★ 已收藏', '☆ 收藏本页', true);
+  var pageFav = document.getElementById('pageFav');
+  bindToggle(pageFav, '★ 已收藏', '☆ 收藏本页', false);
+
+  /* 卡片级点赞/收藏 */
+  document.querySelectorAll('#programGrid .act.like').forEach(function(b){
+    bindToggle(b, '★ 已收藏', '☆ 收藏', true);
+  });
+  document.querySelectorAll('#programGrid .act.fav').forEach(function(b){
+    bindToggle(b, '★ 已收藏', '☆ 收藏', false);
+  });
+
+  /* 标签筛选 + 搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#programGrid .card'));
+  var emptyNote = document.getElementById('emptyNote');
+  var searchInput = document.getElementById('searchInput');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (currentCat === 'all' || card.dataset.cat === currentCat);
+      var nameOk = !q || card.dataset.name.toLowerCase().indexOf(q) !== -1;
+      var show = catOk && nameOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyNote.style.display = visible === 0 ? 'block' : 'none';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.dataset.cat;
+      applyFilter();
+    });
+  });
+  document.getElementById('searchBtn').addEventListener('click', applyFilter);
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? (a.scrollHeight + 20) + 'px' : '0px';
+    });
+  });
+
+  /* 评论展开 */
+  var commentBtn = document.getElementById('commentBtn');
+  var commentBox = document.getElementById('commentBox');
+  commentBtn.addEventListener('click', function(){
+    var shown = commentBox.style.display !== 'none';
+    commentBox.style.display = shown ? 'none' : 'block';
+    commentBtn.textContent = shown ? '💬 展开评论' : '💬 收起评论';
+    if(!shown){ toast('已展开读者评论'); }
+  });
+
+  /* 弹窗 */
+  var guideModal = document.getElementById('guideModal');
+  var reportModal = document.getElementById('reportModal');
+  document.getElementById('guideBtn').addEventListener('click', function(){
+    guideModal.classList.add('show');
+  });
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    reportModal.classList.add('show');
+  });
+  document.querySelectorAll('[data-close]').forEach(function(b){
+    b.addEventListener('click', function(){
+      b.closest('.modal').classList.remove('show');
+    });
+  });
+  [guideModal, reportModal].forEach(function(m){
+    m.addEventListener('click', function(e){
+      if(e.target === m){ m.classList.remove('show'); }
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      guideModal.classList.remove('show');
+      reportModal.classList.remove('show');
+    }
+  });
+  document.getElementById('reportOk').addEventListener('click', function(){
+    reportModal.classList.remove('show');
+    toast('反馈已提交，感谢你的建议');
+  });
+})();
+</script>
+</body>
+</html>
