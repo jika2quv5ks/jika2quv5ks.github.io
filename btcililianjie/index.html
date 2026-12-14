@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BT磁力链接_磁力搜索技巧与下载方式_磁力链接资源导航</title>
+<meta name="description" content="BT磁力链接专题：介绍磁力链接的原理、BT磁力搜索技巧、合法资源获取方式、客户端选择与安全下载建议，并附常见问题解答。">
+<meta name="keywords" content="BT磁力链接,磁力搜索,磁力链接下载,BT下载,磁力链接原理,磁力链接安全">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.magnet-index.example/">
+<meta property="og:title" content="BT磁力链接_磁力搜索技巧与下载方式_磁力链接资源导航">
+<meta property="og:description" content="BT磁力链接专题：介绍磁力链接的原理、BT磁力搜索技巧、合法资源获取方式、客户端选择与安全下载建议，并附常见问题解答。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E2A4A'/%3E%3Cpath d='M18 42a14 14 0 0 1 28 0' stroke='%2322B5A5' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='24' r='6' fill='%23F5B942'/%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#0E2A4A;
+  --brand-2:#134468;
+  --accent:#22B5A5;
+  --accent-dark:#17897C;
+  --gold:#F5B942;
+  --ink:#16202B;
+  --ink-2:#4A5A68;
+  --line:#DCE5EC;
+  --bg:#F4F8FA;
+  --card:#FFFFFF;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(14,42,74,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-2);text-decoration:none;}
+a:hover{color:var(--accent-dark);}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto;}
+
+/* ===== 顶部导航 ===== */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(14,42,74,.96);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  color:#fff;font-weight:700;letter-spacing:.02em;font-size:1.06rem;white-space:nowrap;
+}
+.logo .dot{
+  width:12px;height:12px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--gold));
+  box-shadow:0 0 0 4px rgba(34,181,165,.18);
+}
+.logo small{display:block;font-size:.66rem;font-weight:400;color:#A9C3D6;letter-spacing:.16em;}
+.nav-toggle{
+  display:none;background:none;border:1px solid rgba(255,255,255,.28);
+  color:#fff;border-radius:9px;padding:.35rem .6rem;font-size:1.15rem;cursor:pointer;
+}
+.site-nav ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0;}
+.site-nav a{
+  display:block;color:#D7E5F0;padding:.5rem .78rem;border-radius:9px;font-size:.92rem;
+  transition:background .2s,color .2s;
+}
+.site-nav a:hover,.site-nav a:focus-visible{background:rgba(255,255,255,.12);color:#fff;}
+.site-nav a.active{background:var(--accent);color:#04262a;font-weight:600;}
+.header-cta{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:var(--gold);color:#2A2000;font-weight:700;font-size:.86rem;
+  padding:.5rem 1rem;border-radius:999px;white-space:nowrap;transition:transform .2s,box-shadow .2s;
+}
+.header-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(245,185,66,.35);color:#2A2000;}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(900px 420px at 82% 10%,rgba(34,181,165,.32),transparent 62%),
+    radial-gradient(700px 400px at 8% 92%,rgba(245,185,66,.22),transparent 60%),
+    linear-gradient(160deg,#0B2138 0%,#123A5A 55%,#0E2A4A 100%);
+  padding:clamp(2.6rem,6vw,5rem) 0 clamp(2.4rem,5vw,4.2rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 -1px 0;height:60px;
+  background:linear-gradient(to bottom,transparent,var(--bg));
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;position:relative;z-index:2;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;letter-spacing:.12em;
+  color:#8FE3D6;border:1px solid rgba(143,227,214,.4);border-radius:999px;padding:.28rem .85rem;margin-bottom:1rem;
+}
+.hero h1{
+  font-size:clamp(1.8rem,4.2vw,2.9rem);line-height:1.25;margin:0 0 1rem;letter-spacing:.01em;
+}
+.hero h1 em{font-style:normal;color:var(--gold);}
+.hero p.lead{font-size:clamp(.98rem,1.6vw,1.1rem);color:#C9DCE9;margin:0 0 1.6rem;max-width:34em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;border-radius:11px;padding:.72rem 1.35rem;
+  font-weight:600;font-size:.95rem;cursor:pointer;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--accent);color:#04262a;}
+.btn-primary:hover{background:#2AC9B7;transform:translateY(-2px);box-shadow:0 10px 24px rgba(34,181,165,.35);color:#04262a;}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.32);}
+.btn-ghost:hover{background:rgba(255,255,255,.18);color:#fff;transform:translateY(-2px);}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;max-width:440px;}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:.8rem .9rem;}
+.stat b{display:block;font-size:1.3rem;color:var(--gold);line-height:1.2;}
+.stat span{font-size:.78rem;color:#B7CDDB;}
+.hero-card{
+  background:rgba(255,255,255,.94);color:var(--ink);border-radius:20px;padding:1.35rem 1.4rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.6);
+}
+.hero-card h3{margin:.1rem 0 .8rem;font-size:1.02rem;color:var(--brand);}
+.magnet-demo{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;color:#0B3E4A;
+  background:#EAF6F4;border:1px dashed #9FD8CF;border-radius:10px;padding:.7rem .8rem;word-break:break-all;
+  margin-bottom:.9rem;
+}
+.copy-row{display:flex;flex-wrap:wrap;gap:.5rem;}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:9px;
+  padding:.4rem .8rem;font-size:.82rem;cursor:pointer;transition:.2s;
+}
+.mini-btn:hover{border-color:var(--accent);color:var(--accent-dark);background:#F1FBF9;}
+.mini-btn.on{background:var(--accent);color:#04262a;border-color:var(--accent);font-weight:600;}
+.hero-card .hint{font-size:.78rem;color:var(--ink-2);margin:.7rem 0 0;}
+
+/* ===== 通用区块 ===== */
+section{padding:clamp(2.2rem,5vw,4rem) 0;}
+.section-head{max-width:760px;margin-bottom:1.8rem;}
+.section-head .tag{
+  font-size:.78rem;letter-spacing:.14em;color:var(--accent-dark);font-weight:700;
+  display:inline-block;margin-bottom:.5rem;
+}
+.section-head h2{font-size:clamp(1.35rem,2.8vw,1.9rem);margin:0 0 .65rem;line-height:1.35;color:var(--brand);}
+.section-head p{margin:0;color:var(--ink-2);font-size:.98rem;}
+.alt-bg{background:#fff;border-block:1px solid var(--line);}
+
+/* ===== 搜索 / 筛选 ===== */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.3rem;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:.75rem;box-shadow:var(--shadow);
+}
+.search-box{flex:1 1 240px;display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);border-radius:10px;padding:.35rem .7rem;background:#FBFDFE;}
+.search-box input{flex:1;border:none;background:none;outline:none;font-size:.94rem;color:var(--ink);padding:.35rem 0;font-family:inherit;}
+.search-box input::placeholder{color:#93A6B4;}
+.chip-group{display:flex;flex-wrap:wrap;gap:.4rem;}
+.chip{
+  border:1px solid var(--line);background:#FBFDFE;color:var(--ink-2);
+  border-radius:999px;padding:.35rem .85rem;font-size:.83rem;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent-dark);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+
+/* ===== 卡片网格 ===== */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.2rem;
+  display:flex;flex-direction:column;gap:.55rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+  position:relative;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:0 14px 30px rgba(14,42,74,.12);border-color:#BFDCE4;}
+.card h3{margin:0;font-size:1.04rem;color:var(--brand);line-height:1.45;}
+.card p{margin:0;font-size:.9rem;color:var(--ink-2);}
+.card .meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:auto;padding-top:.6rem;border-top:1px dashed var(--line);font-size:.8rem;color:#71838F;}
+.badge{
+  display:inline-block;font-size:.72rem;padding:.12rem .55rem;border-radius:999px;
+  background:#E7F4F2;color:#0F6B60;font-weight:600;
+}
+.badge.gold{background:#FDF1D8;color:#8A6100;}
+.badge.blue{background:#E6EEF7;color:#1A4E77;}
+.card .date{margin-left:auto;}
+.like-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;font-size:.78rem;color:var(--ink-2);
+  padding:.22rem .66rem;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;transition:.2s;
+}
+.like-btn:hover{border-color:var(--accent);color:var(--accent-dark);}
+.like-btn.liked{background:#FDEDEC;border-color:#F0A9A2;color:#B8342A;font-weight:600;}
+.heart{transition:transform .25s;}
+.like-btn.liked .heart{transform:scale(1.22);}
+.empty-state{
+  display:none;text-align:center;padding:2rem 1rem;color:var(--ink-2);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);font-size:.92rem;
+}
+.empty-state.show{display:block;}
+
+/* ===== 步骤时间线 ===== */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;counter-reset:step;}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem 1.2rem;position:relative;
+  padding-top:1.7rem;transition:border-color .25s,box-shadow .25s;
+}
+.step:hover{border-color:#BFDCE4;box-shadow:var(--shadow);}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  position:absolute;top:.85rem;left:1.2rem;font-size:.78rem;font-weight:700;color:var(--accent-dark);
+  letter-spacing:.1em;
+}
+.step h3{margin:.1rem 0 .4rem;font-size:1rem;color:var(--brand);}
+.step p{margin:0;font-size:.9rem;color:var(--ink-2);}
+
+/* ===== 表格 ===== */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);}
+table{width:100%;border-collapse:collapse;min-width:620px;font-size:.9rem;}
+caption{caption-side:top;text-align:left;padding:.9rem 1.1rem;font-size:.85rem;color:var(--ink-2);border-bottom:1px solid var(--line);}
+th,td{padding:.8rem 1.1rem;text-align:left;border-bottom:1px solid var(--line);}
+th{background:#F1F7F9;color:var(--brand);font-weight:700;font-size:.86rem;white-space:nowrap;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:#F7FCFB;}
+
+/* ===== 图文并排 ===== */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;}
+.split img{border-radius:18px;box-shadow:0 18px 40px rgba(14,42,74,.16);}
+.split.reverse .split-media{order:2;}
+.prose h3{font-size:1.06rem;color:var(--brand);margin:1.3rem 0 .45rem;}
+.prose p{margin:0 0 .9rem;color:var(--ink-2);font-size:.96rem;}
+.prose ul{margin:0 0 1rem;padding-left:1.15rem;color:var(--ink-2);font-size:.95rem;}
+.prose li{margin-bottom:.4rem;}
+
+/* ===== FAQ ===== */
+.faq{display:flex;flex-direction:column;gap:.65rem;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1rem 1.15rem;cursor:pointer;
+  font-size:.98rem;font-weight:600;color:var(--brand);font-family:inherit;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:background .2s;
+}
+.faq-q:hover{background:#F4FBF9;}
+.faq-q .ind{color:var(--accent-dark);font-size:1.15rem;transition:transform .25s;flex:0 0 auto;}
+.faq-item.open .faq-q .ind{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 1.15rem 1.05rem;color:var(--ink-2);font-size:.93rem;border-top:1px dashed var(--line);}
+.faq-item.open .faq-a{display:block;}
+
+/* ===== 侧栏亮点 ===== */
+.highlight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;}
+.hl{
+  background:linear-gradient(160deg,#0E2A4A,#164C73);color:#fff;border-radius:var(--radius);padding:1.3rem 1.35rem;
+  border:1px solid rgba(255,255,255,.08);transition:transform .25s,box-shadow .25s;
+}
+.hl:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(14,42,74,.28);}
+.hl h3{margin:.1rem 0 .5rem;font-size:1.02rem;color:#9CE7DC;}
+.hl p{margin:0;font-size:.9rem;color:#C6DAE7;}
+
+/* ===== 订阅 ===== */
+.subscribe{
+  background:linear-gradient(140deg,#0E2A4A 0%,#134468 100%);
+  color:#fff;border-radius:20px;padding:clamp(1.6rem,4vw,2.6rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+}
+.subscribe h2{margin:0 0 .6rem;font-size:clamp(1.2rem,2.5vw,1.6rem);}
+.subscribe p{margin:0;color:#C4D8E6;font-size:.93rem;}
+.sub-form{display:flex;gap:.5rem;flex-wrap:wrap;}
+.sub-form input{
+  flex:1 1 180px;border-radius:10px;border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.1);color:#fff;padding:.7rem .9rem;font-size:.93rem;font-family:inherit;outline:none;
+}
+.sub-form input::placeholder{color:#A9C3D6;}
+.sub-form input:focus{border-color:var(--accent);background:rgba(255,255,255,.16);}
+.sub-msg{flex-basis:100%;font-size:.83rem;color:var(--gold);min-height:1.1em;}
+
+/* ===== 页脚 ===== */
+.site-footer{background:#0B2138;color:#B7CDDB;padding:2.6rem 0 1.4rem;font-size:.9rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+.site-footer h4{color:#fff;font-size:.95rem;margin:0 0 .7rem;}
+.site-footer ul{list-style:none;padding:0;margin:0;}
+.site-footer li{margin-bottom:.4rem;}
+.site-footer a{color:#B7CDDB;}
+.site-footer a:hover{color:var(--accent);}
+.footer-brand p{color:#8CA7BA;font-size:.86rem;max-width:30em;}
+.copyright{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:1.8rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.82rem;color:#7F99AC;
+}
+
+/* ===== 浮动组件 ===== */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#0E2A4A;color:#fff;padding:.65rem 1.2rem;border-radius:999px;font-size:.88rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:.3s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:44px;height:44px;border-radius:50%;
+  background:var(--accent);color:#04262a;border:none;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 10px 24px rgba(34,181,165,.4);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+  display:grid;place-items:center;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+
+/* ===== 响应式 ===== */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-card{max-width:560px;}
+  .split{grid-template-columns:1fr;}
+  .split.reverse .split-media{order:0;}
+  .subscribe{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block;}
+  .site-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#0E2A4A;border-bottom:1px solid rgba(255,255,255,.12);
+    max-height:0;overflow:hidden;transition:max-height .32s ease;
+  }
+  .site-nav.open{max-height:420px;}
+  .site-nav ul{flex-direction:column;padding:.5rem 1rem 1rem;}
+  .site-nav a{padding:.7rem .8rem;}
+  .header-cta{display:none;}
+  .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;}
+  .stat b{font-size:1.05rem;}
+  .stat span{font-size:.7rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .card{padding:1rem;}
+}
+@media (max-width:480px){
+  body{font-size:.96rem;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  .filter-bar{padding:.6rem;}
+  .subscribe{padding:1.3rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.magnet-index.example/#website",
+      "url":"https://www.magnet-index.example/",
+      "name":"BT磁力链接",
+      "description":"BT磁力链接专题：介绍磁力链接原理、BT磁力搜索技巧、合法资源获取方式与安全下载建议。",
+      "inLanguage":"zh-CN",
+      "publisher":{"@id":"https://www.magnet-index.example/#org"}
+    },
+    {
+      "@type":"Organization",
+      "@id":"https://www.magnet-index.example/#org",
+      "name":"BT磁力链接",
+      "url":"https://www.magnet-index.example/",
+      "logo":"https://www.magnet-index.example/logo.svg",
+      "description":"专注于磁力链接技术知识与资源导航的说明型站点。"
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://www.magnet-index.example/#faq",
+      "mainEntity":[
+        {"@type":"Question","name":"磁力链接与种子文件有什么区别？","acceptedAnswer":{"@type":"Answer","text":"磁力链接以文本形式保存文件校验信息，无需下载种子文件即可开始解析；种子文件本身包含完整元数据，体积较小但需要额外传输与保存。"}},
+        {"@type":"Question","name":"为什么有的磁力链接始终没有速度？","acceptedAnswer":{"@type":"Answer","text":"常见原因是资源无人做种、网络端口未开放、客户端被限速或运营商干扰，可尝试更换客户端、添加公共节点或检查防火墙设置。"}},
+        {"@type":"Question","name":"下载磁力链接时需要注意哪些安全问题？","acceptedAnswer":{"@type":"Answer","text":"应只下载合法授权内容，核对文件扩展名与来源，避免运行来路不明的可执行文件，并保持下载目录与客户端的及时更新。"}},
+        {"@type":"Question","name":"磁力链接里的哈希值可以修改吗？","acceptedAnswer":{"@type":"Answer","text":"哈希值是内容校验码，修改任意字符都会导致无法匹配到对应资源，因此链接必须完整复制。"}}
+      ]
+    }
+  ]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="BT磁力链接 首页">
+      <span class="dot" aria-hidden="true"></span>
+      <span>BT磁力链接<small>MAGNET KNOWLEDGE</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="展开导航菜单">☰</button>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <ul>
+        <li><a href="#overview" class="active">原理速览</a></li>
+        <li><a href="#search">搜索技巧</a></li>
+        <li><a href="#topics">资源专题</a></li>
+        <li><a href="#clients">客户端选择</a></li>
+        <li><a href="#safety">安全与合规</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <a class="header-cta" href="#topics">查看专题合集 →</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">磁力链接 · 技术科普 · 资源导航</span>
+        <h1>BT磁力链接的<em>原理解析</em>与实用搜索指南</h1>
+        <p class="lead">
+          磁力链接并不需要种子文件，它只依赖一串哈希校验信息就能定位资源。本专题从 BT 协议基础讲起，
+          系统梳理磁力链接的构成、BT磁力搜索的常用方法、客户端的差异，以及下载过程中的安全与合规边界，
+          帮助你在复杂的信息中理清思路。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#search">开始学习搜索技巧</a>
+          <a class="btn btn-ghost" href="#faq">直接看常见问题</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>40位</b><span>十六进制哈希长度</span></div>
+          <div class="stat"><b>6大</b><span>客户端对比维度</span></div>
+          <div class="stat"><b>12问</b><span>新手常见疑惑</span></div>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="磁力链接示例">
+        <h3>磁力链接结构演示</h3>
+        <div class="magnet-demo" id="magnetDemo">magnet:?xt=urn:btih:9F4B2C7A15D8E3B06C921A7E4D5F8B0C1A2E3D4F&amp;dn=example-release&amp;tr=udp%3A%2F%2Ftracker.example%3A1337</div>
+        <div class="copy-row">
+          <button class="mini-btn" id="copyBtn" type="button">复制链接</button>
+          <button class="mini-btn" id="favBtn" type="button" aria-pressed="false">☆ 收藏本条</button>
+          <button class="mini-btn" id="shareBtn" type="button">分享提示</button>
+        </div>
+        <p class="hint">提示：示例链接仅用于说明字段结构，其中 <code>dn</code> 为显示名称，<code>tr</code> 为 Tracker 地址。</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 原理速览 ============ -->
+  <section id="overview">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">01 / 原理速览</span>
+        <h2>一条 BT磁力链接里究竟藏着什么</h2>
+        <p>理解字段含义，是判断一条磁力链接是否可用的第一步。下面把几个关键成分拆开来看。</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <span class="badge blue">URI 前缀</span>
+          <h3>magnet:? 协议头</h3>
+          <p>磁力链接属于 URI 方案的一种，前缀 <code>magnet:?</code> 之后跟随若干查询参数。它本身不指向某个服务器，而是描述“要找什么内容”。</p>
+        </article>
+        <article class="card">
+          <span class="badge">xt 校验信息</span>
+          <h3>urn:btih 哈希值</h3>
+          <p><code>xt=urn:btih:</code> 后面的 40 位十六进制串，来自种子信息部分的 SHA-1 摘要，是整个链接的核心，一旦改动就无法匹配资源。</p>
+        </article>
+        <article class="card">
+          <span class="badge">dn 显示名称</span>
+          <h3>便于识别的标题字段</h3>
+          <p><code>dn</code> 只是给客户端看的名称提示，不参与校验。很多链接省略该字段，仍可通过哈希值解析出真实文件清单。</p>
+        </article>
+        <article class="card">
+          <span class="badge gold">tr 与 ws</span>
+          <h3>Tracker 与节点发现</h3>
+          <p><code>tr</code> 指定 Tracker 服务器，<code>ws</code> 可指定 WebSeed 镜像。公共 Tracker 越多，找到初始同伴的概率通常越高。</p>
+        </article>
+        <article class="card">
+          <span class="badge blue">DHT 网络</span>
+          <h3>无 Tracker 也能工作</h3>
+          <p>DHT 让客户端像分布式数据库一样互相查询哈希，即便 Tracker 全部失效，只要网络里还有做种者，仍可能完成解析。</p>
+        </article>
+        <article class="card">
+          <span class="badge">xl 文件大小</span>
+          <h3>长度与分块信息</h3>
+          <p>部分磁力链接携带 <code>xl</code> 字段表示总字节数，辅助客户端预分配磁盘空间，减少开始下载时的等待时间。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 搜索技巧 ============ -->
+  <section id="search" class="alt-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">02 / 搜索技巧</span>
+        <h2>BT磁力搜索的四个实操步骤</h2>
+        <p>磁力搜索本质上是对哈希索引的检索。掌握关键词的组织方式，往往比反复更换入口更有效。</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <h3>明确资源特征</h3>
+          <p>先用版本号、年份、格式（如 1080p、EPUB、ISO）缩小范围。精确的限定词能显著降低无效结果，也能避免翻到同名但内容不同的资源。</p>
+        </div>
+        <div class="step">
+          <h3>组合关键词</h3>
+          <p>把主关键词与限定条件用空格分隔，中英文混排时保留原文拼写。若结果过少，先删掉最严格的限定词再逐一回补。</p>
+        </div>
+        <div class="step">
+          <h3>核对哈希一致性</h3>
+          <p>同一条磁力链接在不同站点出现时，应以哈希值是否一致为准。名称可以被人为改写，哈希值不会，这是判断重复资源最可靠的方式。</p>
+        </div>
+        <div class="step">
+          <h3>观察种子健康度</h3>
+          <p>优先选择做种人数明显多于下载人数的资源，健康度低的结果常见于年份久远的条目，即使哈希有效也可能长期没有速度。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 专题资源列表（搜索+标签筛选+点赞） ============ -->
+  <section id="topics">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">03 / 资源专题</span>
+        <h2>按主题整理的 BT磁力链接知识条目</h2>
+        <p>下列条目覆盖协议机制、工具使用与风险控制等方向，可按关键词搜索或按标签筛选，查找你关心的说明内容。</p>
+      </div>
+
+      <div class="filter-bar">
+        <label class="search-box" for="topicSearch">
+          <span aria-hidden="true">🔍</span>
+          <input id="topicSearch" type="search" placeholder="搜索专题，如：DHT、Tracker、客户端、安全" autocomplete="off">
+        </label>
+        <div class="chip-group" id="chipGroup" role="group" aria-label="标签筛选">
+          <button class="chip active" data-filter="all" type="button">全部</button>
+          <button class="chip" data-filter="proto" type="button">协议机制</button>
+          <button class="chip" data-filter="tool" type="button">工具使用</button>
+          <button class="chip" data-filter="safe" type="button">安全合规</button>
+        </div>
+      </div>
+
+      <div class="card-grid" id="topicGrid">
+
+        <article class="card" data-cat="proto" data-text="DHT 分布式哈希表 无Tracker 节点发现">
+          <span class="badge blue">协议机制</span>
+          <h3>DHT 分布式哈希表如何帮助磁力链接定位节点</h3>
+          <p>DHT 把哈希空间均分给网络中的节点，客户端通过迭代查询逐步逼近持有目标哈希的同伴。理解这一点，就能解释为什么某些磁力链接在没有 Tracker 时依然能解析成功。</p>
+          <div class="meta">
+            <span class="badge">入门</span>
+            <button class="like-btn" type="button" data-count="37"><span class="heart" aria-hidden="true">♡</span><span class="num">37</span></button>
+            <span class="date">2026-11-18</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="proto" data-text="BEP 协议 扩展 元数据 交换 哈希">
+          <span class="badge blue">协议机制</span>
+          <h3>从磁力链接到元数据交换的完整链路</h3>
+          <p>仅凭哈希值时，客户端需要先从网络中拉取信息字典，才能知道文件名与分块布局。这条链路决定了磁力链接解析速度，也解释了为何冷门资源开头阶段格外漫长。</p>
+          <div class="meta">
+            <span class="badge">进阶</span>
+            <button class="like-btn" type="button" data-count="52"><span class="heart" aria-hidden="true">♡</span><span class="num">52</span></button>
+            <span class="date">2026-11-09</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="tool" data-text="客户端 选择 比较 内存 占用 端口 映射 任务">
+          <span class="badge gold">工具使用</span>
+          <h3>六款常见客户端的定位与取舍</h3>
+          <p>轻量型客户端启动快、占用低，适合只做少量任务；功能型客户端自带任务调度、限速与远程管理，适合长期运行。选择前先明确你的磁盘、带宽与使用时长。</p>
+          <div class="meta">
+            <span class="badge">实用</span>
+            <button class="like-btn" type="button" data-count="61"><span class="heart" aria-hidden="true">♡</span><span class="num">61</span></button>
+            <span class="date">2026-11-02</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="tool" data-text="Tracker 公共 列表 更新 速度 添加 节点">
+          <span class="badge gold">工具使用</span>
+          <h3>Tracker 列表的维护与效果观察</h3>
+          <p>公共 Tracker 稳定性差异很大，建议定期整理一份可用列表并观察解析耗时。对同一资源反复试验不同 Tracker 组合，通常比盲目扩充数量更有意义。</p>
+          <div class="meta">
+            <span class="badge">实用</span>
+            <button class="like-btn" type="button" data-count="44"><span class="heart" aria-hidden="true">♡</span><span class="num">44</span></button>
+            <span class="date">2026-10-26</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="safe" data-text="安全 合规 版权 授权 来源 校验 可执行文件">
+          <span class="badge">安全合规</span>
+          <h3>下载磁力链接前必须确认的四件事</h3>
+          <p>核对内容授权情况、检查文件扩展名、观察目录结构是否异常、确认客户端未启用自动执行。这四步能过滤掉大部分伪装成正常资源的文件。</p>
+          <div class="meta">
+            <span class="badge">必读</span>
+            <button class="like-btn" type="button" data-count="78"><span class="heart" aria-hidden="true">♡</span><span class="num">78</span></button>
+            <span class="date">2026-10-19</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="safe" data-text="隐私 网络 端口 拦截 ISP 限速 DNS 检测">
+          <span class="badge">安全合规</span>
+          <h3>解析与下载阶段的网络环境检查</h3>
+          <p>端口连通性、DNS 解析结果与运营商策略都会影响磁力链接的解析表现。定位问题时按“端口—节点—策略”顺序排查，比直接更换工具更快找到原因。</p>
+          <div class="meta">
+            <span class="badge">进阶</span>
+            <button class="like-btn" type="button" data-count="35"><span class="heart" aria-hidden="true">♡</span><span class="num">35</span></button>
+            <span class="date">2026-10-11</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="proto" data-text="哈希 校验 SHA-1 完整性 分块 冗余">
+          <span class="badge blue">协议机制</span>
+          <h3>哈希校验如何保证分块完整性</h3>
+          <p>每个分块都有独立摘要，下载完成后逐块比对，损坏的区块会被重新请求。这种自适应重传机制是 BT 协议在不可靠网络上仍能工作的基础。</p>
+          <div class="meta">
+            <span class="badge">原理</span>
+            <button class="like-btn" type="button" data-count="29"><span class="heart" aria-hidden="true">♡</span><span class="num">29</span></button>
+            <span class="date">2026-10-04</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="tool" data-text="做种 上传 分享率 健康度 长期 保种">
+          <span class="badge gold">工具使用</span>
+          <h3>做种与分享率的理性理解</h3>
+          <p>分享率反映上传与下载的比例，长期做种是维持资源健康度的关键。对个人用户而言，合理限速、避免占满上行带宽，能在体验与贡献之间取得平衡。</p>
+          <div class="meta">
+            <span class="badge">实用</span>
+            <button class="like-btn" type="button" data-count="40"><span class="heart" aria-hidden="true">♡</span><span class="num">40</span></button>
+            <span class="date">2026-09-27</span>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="empty-state" id="emptyState">没有找到匹配的专题条目，请尝试更换关键词或切换标签。</p>
+    </div>
+  </section>
+
+  <!-- ============ 客户端对比 ============ -->
+  <section id="clients" class="alt-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">04 / 客户端选择</span>
+        <h2>不同使用场景下的客户端能力对比</h2>
+        <p>下表从启动速度、资源占用、DHT 支持与远程管理四个维度，梳理常见客户端的定位差异，便于按需选择。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption>客户端能力对比（基于常见使用场景整理，仅供参考）</caption>
+          <thead>
+            <tr>
+              <th scope="col">客户端类型</th>
+              <th scope="col">启动速度</th>
+              <th scope="col">资源占用</th>
+              <th scope="col">DHT / 磁力解析</th>
+              <th scope="col">适用场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>轻量型客户端</td>
+              <td>快</td>
+              <td>低</td>
+              <td>基本支持</td>
+              <td>偶尔下载、老旧设备</td>
+            </tr>
+            <tr>
+              <td>功能型客户端</td>
+              <td>中等</td>
+              <td>中高</td>
+              <td>完整支持</td>
+              <td>批量任务、长期做种</td>
+            </tr>
+            <tr>
+              <td>命令行客户端</td>
+              <td>快</td>
+              <td>低</td>
+              <td>完整支持</td>
+              <td>自动化调度、远程服务器</td>
+            </tr>
+            <tr>
+              <td>带界面集成的客户端</td>
+              <td>中等</td>
+              <td>中高</td>
+              <td>完整支持</td>
+              <td>需要可视化任务管理的用户</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 安全与合规（图文并排） ============ -->
+  <section id="safety">
+    <div class="wrap split">
+      <div class="split-media">
+        <img
+          src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&amp;fit=crop&amp;w=960&amp;q=70"
+          alt="网络数据在深色界面上传输的示意画面，用于说明 BT磁力链接解析过程中的数据校验与安全防护"
+          width="960" height="640" loading="lazy" decoding="async">
+      </div>
+      <div class="prose">
+        <span class="section-head tag" style="display:inline-block;margin-bottom:.4rem;">05 / 安全与合规</span>
+        <h2 style="font-size:clamp(1.35rem,2.8vw,1.9rem);color:var(--brand);margin:0 0 .8rem;line-height:1.35;">在技术之外，磁力链接还需守住的边界</h2>
+        <p>
+          磁力链接本身只是一种内容定位方式，风险往往来自被下载的内容而非链接格式。
+          因此在讨论 BT磁力搜索与下载效率之前，先确认资源的合法性与来源可靠性，是最基本的操作习惯。
+        </p>
+        <h3>授权与来源</h3>
+        <p>
+          优先选择明确授权的内容渠道。若资源来路不明，应避免运行其中的可执行文件、脚本或宏文档，
+          并对压缩包的目录结构保持警觉——正常内容很少把可执行文件放在显眼位置。
+        </p>
+        <h3>客户端侧设置</h3>
+        <ul>
+          <li>关闭手动添加的未知 Tracker，避免解析到异常节点。</li>
+          <li>限制磁盘写入与上传速率，防止长时间占满带宽。</li>
+          <li>为下载目录单独设置访问权限，降低意外执行风险。</li>
+          <li>定期更新客户端版本，修复已知的解析与网络模块缺陷。</li>
+        </ul>
+        <h3>遇到异常如何处理</h3>
+        <p>
+          若解析结果与预期内容明显不符、文件大小与 <code>xl</code> 字段严重冲突，或出现大量无关小文件，
+          应立即停止任务并删除文件。宁可重找一条哈希可信的磁力链接，也不要继续完成异常下载。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 亮点卡片 ============ -->
+  <section class="alt-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">06 / 经验沉淀</span>
+        <h2>长期使用中形成的几条判断经验</h2>
+        <p>这些经验来自对大量磁力链接解析过程的观察，能帮助初学者减少重复试错。</p>
+      </div>
+
+      <div class="highlight-grid">
+        <div class="hl">
+          <h3>哈希优先原则</h3>
+          <p>看到类似资源时先比较哈希值再比较文件名。名称可以被随意改写，哈希值一旦相同，内容必然一致。</p>
+        </div>
+        <div class="hl">
+          <h3>小步验证原则</h3>
+          <p>大容量任务开始前先观察几分钟的连接与速度曲线，确认有稳定同伴后再让它长时间运行。</p>
+        </div>
+        <div class="hl">
+          <h3>端口通畅原则</h3>
+          <p>端口映射是否成功直接影响可连接同伴数量。许多“磁力链接没速度”的情况，根源都在端口未开放。</p>
+        </div>
+        <div class="hl">
+          <h3>来源单一原则</h3>
+          <p>同一份内容尽量固定使用同一份元数据来源，减少被插入异常节点或篡改名称字段的机会。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">07 / 常见问题</span>
+        <h2>关于 BT磁力链接的常见疑问</h2>
+        <p>点击问题即可展开答案，涵盖原理、速度、安全与合规等高频话题。</p>
+      </div>
+
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">磁力链接与种子文件有什么区别？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-a">磁力链接以纯文本形式保存校验信息，不需要提前下载种子文件就能开始解析；种子文件自身携带完整的元数据字典，体积很小但需要额外的传输与保存环节。前者便于复制传播，后者在离线场景下更直观。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么有的磁力链接始终没有速度？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-a">常见原因包括资源已无人做种、本地端口未开放、客户端被限速、网络策略干扰等。建议先检查端口连通性，再尝试补充可用 Tracker，最后考虑更换客户端验证是否为软件本身的问题。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">磁力链接里的哈希值可以修改吗？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-a">哈希值是内容校验码，修改任意一个字符都会导致无法匹配到对应资源，因此在复制和转发时务必保持完整，注意不要漏掉或误加多余字符。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">下载磁力链接时需要注意哪些安全问题？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-a">应只下载合法授权内容，核对文件扩展名与来源，避免运行来路不明的可执行文件，同时保持下载目录访问权限与客户端版本及时更新。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">没有 Tracker 的磁力链接还能解析吗？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-a">可以。客户端可通过 DHT 与节点交换机制在网络中迭代查询目标哈希对应的同伴，只要网络中仍存在做种者，解析与下载通常都能继续。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么同一条磁力链接在不同客户端表现不同？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-a">各客户端默认端口、DHT 节点初始化方式、Tracker 支持范围与限速策略不同，都会影响连接建立速度。用同一资源横向对比，有助于判断是环境问题还是软件差异。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 订阅 ============ -->
+  <section class="alt-bg">
+    <div class="wrap">
+      <div class="subscribe">
+        <div>
+          <h2>订阅内容更新提醒</h2>
+          <p>留下邮箱，第一时间获取 BT磁力链接原理、工具对比与安全实践的新增说明。</p>
+        </div>
+        <form class="sub-form" id="subForm" novalidate>
+          <label for="subEmail" style="position:absolute;left:-9999px;">邮箱地址</label>
+          <input id="subEmail" type="email" placeholder="your@email.com" autocomplete="email">
+          <button class="btn btn-primary" type="submit">订阅更新</button>
+          <p class="sub-msg" id="subMsg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <h4>BT磁力链接</h4>
+      <p>一个以技术说明与知识整理为核心的专题站点，内容围绕磁力链接原理、BT磁力搜索方法、客户端选择与安全合规实践展开。</p>
+    </div>
+    <div>
+      <h4>专题导航</h4>
+      <ul>
+        <li><a href="#overview">原理速览</a></li>
+        <li><a href="#search">搜索技巧</a></li>
+        <li><a href="#topics">资源专题</a></li>
+        <li><a href="#clients">客户端选择</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>知识栏目</h4>
+      <ul>
+        <li><a href="#safety">安全与合规</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#topics">哈希校验</a></li>
+        <li><a href="#topics">DHT 机制</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>关于内容</h4>
+      <ul>
+        <li><a href="#overview">协议说明</a></li>
+        <li><a href="#safety">使用边界</a></li>
+        <li><a href="#faq">疑问解答</a></li>
+        <li><a href="#top">回到顶部</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap copyright">
+    <span>© 2026 BT磁力链接 · 内容用于技术科普与知识整理</span>
+    <span>请遵守所在地法律法规，仅获取合法授权资源</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* ---------- 导航高亮 ---------- */
+  var navLinks = Array.prototype.slice.call(siteNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px', threshold:0});
+    sections.forEach(function(s){ if(s) io.observe(s); });
+  }
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 复制磁力链接 ---------- */
+  var copyBtn = document.getElementById('copyBtn');
+  var magnetDemo = document.getElementById('magnetDemo');
+  copyBtn.addEventListener('click', function(){
+    var text = magnetDemo.textContent.trim();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        copyBtn.classList.add('on');
+        copyBtn.textContent = '已复制 ✓';
+        showToast('磁力链接示例已复制到剪贴板');
+        setTimeout(function(){ copyBtn.classList.remove('on'); copyBtn.textContent = '复制链接'; }, 1800);
+      }).catch(function(){ showToast('复制失败，请手动选择文本复制'); });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制');
+    }
+  });
+
+  /* ---------- 收藏切换 ---------- */
+  var favBtn = document.getElementById('favBtn');
+  favBtn.addEventListener('click', function(){
+    var on = favBtn.classList.toggle('on');
+    favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    favBtn.textContent = on ? '★ 已收藏' : '☆ 收藏本条';
+    showToast(on ? '已加入收藏列表' : '已取消收藏');
+  });
+
+  /* ---------- 分享提示 ---------- */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var url = location.href.split('#')[0];
+    if(navigator.share){
+      navigator.share({title:document.title, url:url}).catch(function(){});
+    } else {
+      showToast('可将当前页面地址分享给需要的朋友');
+    }
+  });
+
+  /* ---------- 专题搜索 + 标签筛选 ---------- */
+  var searchInput = document.getElementById('topicSearch');
+  var chipGroup = document.getElementById('chipGroup');
+  var topicGrid = document.getElementById('topicGrid');
+  var emptyState = document.getElementById('emptyState');
+  var cards = Array.prototype.slice.call(topicGrid.querySelectorAll('.card'));
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (currentFilter === 'all') || (card.dataset.cat === currentFilter);
+      var text = (card.dataset.text + ' ' + card.textContent).toLowerCase();
+      var kwOk = kw === '' || text.indexOf(kw) !== -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyState.classList.toggle('show', visible === 0);
+    topicGrid.style.display = visible === 0 ? 'none' : '';
+  }
+
+  chipGroup.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if(!btn) return;
+    Array.prototype.forEach.call(chipGroup.querySelectorAll('.chip'), function(c){
+      c.classList.toggle('active', c === btn);
+    });
+    currentFilter = btn.dataset.filter;
+    applyFilter();
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* ---------- 点赞 ---------- */
+  topicGrid.addEventListener('click', function(e){
+    var btn = e.target.closest('.like-btn');
+    if(!btn) return;
+    var numEl = btn.querySelector('.num');
+    var base = parseInt(btn.dataset.count, 10);
+    var liked = btn.classList.toggle('liked');
+    btn.querySelector('.heart').textContent = liked ? '♥' : '♡';
+    numEl.textContent = liked ? base + 1 : base;
+  });
+
+  /* ---------- FAQ 展开折叠 ---------- */
+  var faqList = document.getElementById('faqList');
+  faqList.addEventListener('click', function(e){
+    var q = e.target.closest('.faq-q');
+    if(!q) return;
+    var item = q.parentElement;
+    var isOpen = item.classList.contains('open');
+    Array.prototype.forEach.call(faqList.querySelectorAll('.faq-item'), function(it){
+      it.classList.remove('open');
+      it.querySelector('.faq-q').setAttribute('aria-expanded','false');
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      q.setAttribute('aria-expanded','true');
+    }
+  });
+
+  /* ---------- 订阅表单 ---------- */
+  var subForm = document.getElementById('subForm');
+  var subEmail = document.getElementById('subEmail');
+  var subMsg = document.getElementById('subMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = subEmail.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)){
+      subMsg.textContent = '请输入有效的邮箱地址，例如 name@example.com';
+      subEmail.focus();
+      return;
+    }
+    subMsg.textContent = '订阅成功，更新内容发布后会通过邮件提醒您。';
+    subForm.reset();
+    showToast('订阅已提交');
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
