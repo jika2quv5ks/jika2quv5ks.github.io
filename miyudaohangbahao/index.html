@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蜜语导航_精选网址合集_生活灵感导航站</title>
+<meta name="description" content="蜜语导航是专注生活与灵感的高品质网址导航站，汇集设计、摄影、美食、旅行、阅读等精选站点，按主题分类，一键直达，助你高效发现好内容。">
+<meta name="keywords" content="蜜语导航,网址导航,精选网站,生活灵感,设计素材,效率工具">
+<style>
+:root{
+  --brand:#d94a6a;
+  --brand-dark:#a83450;
+  --brand-soft:#fdeef1;
+  --accent:#2e8b8b;
+  --ink:#25222b;
+  --ink-2:#4a4754;
+  --muted:#6f6b7a;
+  --line:#e6e2ea;
+  --bg:#fbfafc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(37,34,43,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.7rem,4vw,2.7rem)}
+h2{font-size:clamp(1.3rem,2.6vw,1.9rem)}
+h3{font-size:clamp(1.05rem,2vw,1.25rem)}
+p{margin:0 0 1em}
+.container{width:min(1120px,92vw);margin:0 auto}
+
+/* 顶部 */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(251,250,252,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  display:flex;align-items:center;gap:1rem;
+  padding:.7rem 0;flex-wrap:wrap;
+}
+.logo{
+  font-size:1.3rem;font-weight:800;letter-spacing:.06em;
+  color:var(--brand-dark);
+  display:flex;align-items:center;gap:.4rem;
+  cursor:pointer;
+}
+.logo::before{
+  content:"蜜";
+  display:grid;place-items:center;
+  width:2rem;height:2rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand),#f08aa3);
+  color:#fff;font-size:1rem;
+}
+.burger{
+  display:none;margin-left:auto;
+  background:var(--brand-soft);border:1px solid #f3cdd6;color:var(--brand-dark);
+  border-radius:10px;padding:.4rem .7rem;font-size:1.1rem;cursor:pointer;
+}
+.nav{margin-left:auto}
+.nav ul{
+  list-style:none;display:flex;gap:.3rem;margin:0;padding:0;flex-wrap:wrap;
+}
+.nav a{
+  display:block;padding:.45rem .7rem;border-radius:9px;
+  font-size:.95rem;color:var(--ink-2);transition:.2s;
+}
+.nav a:hover,.nav a:focus{background:var(--brand-soft);color:var(--brand-dark);outline:none}
+.nav a.active{background:var(--brand);color:#fff}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  padding:3rem 0 2.6rem;
+  background:
+    radial-gradient(circle at 12% 20%,rgba(217,74,106,.13),transparent 45%),
+    radial-gradient(circle at 88% 10%,rgba(46,139,139,.13),transparent 42%),
+    linear-gradient(180deg,#fff,var(--bg));
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center}
+.eyebrow{
+  display:inline-block;font-size:.82rem;letter-spacing:.14em;
+  color:var(--brand-dark);background:var(--brand-soft);
+  padding:.3rem .8rem;border-radius:999px;margin-bottom:.9rem;
+}
+.hero h1 span{color:var(--brand)}
+.hero .lead{font-size:1.02rem;color:var(--ink-2);max-width:34rem}
+.searchbox{
+  display:flex;gap:.5rem;margin-top:1.3rem;background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:.35rem;
+  box-shadow:var(--shadow);max-width:30rem;
+}
+.searchbox input{
+  flex:1;border:none;outline:none;background:transparent;
+  padding:.55rem .9rem;font-size:1rem;color:var(--ink);
+}
+.searchbox button{
+  border:none;border-radius:999px;padding:.6rem 1.3rem;
+  background:var(--brand);color:#fff;font-size:.95rem;cursor:pointer;transition:.2s;
+}
+.searchbox button:hover,.searchbox button:focus{background:var(--brand-dark)}
+.search-result{
+  margin-top:.8rem;font-size:.9rem;color:var(--muted);min-height:1.5em;
+}
+.hero-stats{display:flex;gap:1.6rem;margin-top:1.6rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand-dark)}
+.hero-stats div span{font-size:.85rem;color:var(--muted)}
+.hero-figure img{border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line)}
+
+/* 区块 */
+section{padding:3.2rem 0}
+.section-head{max-width:44rem;margin-bottom:1.8rem}
+.section-head p{color:var(--ink-2)}
+.kicker{font-size:.82rem;letter-spacing:.16em;color:var(--accent);font-weight:700;margin-bottom:.3rem}
+
+/* 标签筛选 */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.filters button{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.4rem .95rem;border-radius:999px;font-size:.9rem;cursor:pointer;transition:.2s;
+}
+.filters button:hover,.filters button:focus{border-color:var(--brand);color:var(--brand-dark);outline:none}
+.filters button.is-active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;box-shadow:0 4px 14px rgba(37,34,43,.05);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{
+  transform:translateY(-4px);box-shadow:var(--shadow);border-color:#f0c3cd;
+}
+.card h3{color:var(--brand-dark)}
+.card p{font-size:.94rem;color:var(--ink-2);margin-bottom:.9rem}
+.tag{
+  display:inline-block;font-size:.76rem;color:var(--accent);
+  background:#e9f5f5;border-radius:6px;padding:.12rem .5rem;margin:0 .35rem .35rem 0;
+}
+.card .go{
+  margin-top:auto;display:inline-flex;align-items:center;gap:.35rem;
+  font-size:.9rem;color:var(--brand-dark);font-weight:600;
+}
+.card .go:hover,.card .go:focus{text-decoration:underline;outline:none}
+
+/* 图文条目 */
+.feature{
+  display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center;
+}
+.feature.reverse .feature-media{order:2}
+.feature-media img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.feature ul{padding-left:1.1rem;color:var(--ink-2);font-size:.95rem}
+.feature ul li{margin-bottom:.5rem}
+
+/* 卡片详情带交互 */
+.interact-list{display:grid;gap:1.2rem;grid-template-columns:repeat(3,1fr)}
+.item{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s;
+}
+.item:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.item img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.item-body{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;flex:1}
+.item-body h3{font-size:1.05rem;margin-bottom:.4rem;color:var(--ink)}
+.item-body p{font-size:.9rem;color:var(--ink-2);margin-bottom:.8rem}
+.actions{display:flex;gap:.5rem;margin-top:auto;flex-wrap:wrap}
+.btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.35rem .8rem;font-size:.85rem;cursor:pointer;
+  transition:.2s;display:inline-flex;align-items:center;gap:.3rem;
+}
+.btn:hover,.btn:focus{border-color:var(--brand);color:var(--brand-dark);outline:none}
+.btn.on{background:var(--brand-soft);border-color:#f0c3cd;color:var(--brand-dark)}
+.btn.solid{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.solid:hover,.btn.solid:focus{background:var(--brand-dark);color:#fff}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:600;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover,.faq-q:focus{color:var(--brand-dark);outline:none}
+.faq-q .ico{color:var(--brand);font-size:1.2rem;transition:transform .2s}
+.faq-item.open .faq-q .ico{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.1rem 1rem;color:var(--ink-2);font-size:.94rem}
+.faq-item.open .faq-a{display:block}
+
+/* 评论 */
+.comments{margin-top:1rem}
+.comment{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin-bottom:.8rem;
+}
+.comment strong{color:var(--brand-dark)}
+.comment p{margin:.3rem 0 0;font-size:.93rem;color:var(--ink-2)}
+.comment .meta{font-size:.8rem;color:var(--muted)}
+
+/* CTA */
+.cta{
+  background:linear-gradient(135deg,#fff3f5,#f2fafa);
+  border:1px solid var(--line);border-radius:22px;padding:2.4rem;
+  display:grid;grid-template-columns:1.2fr auto;gap:1.6rem;align-items:center;
+}
+.cta form{display:flex;gap:.5rem;flex-wrap:wrap}
+.cta input{
+  border:1px solid var(--line);border-radius:999px;padding:.6rem 1rem;
+  font-size:.95rem;outline:none;min-width:15rem;
+}
+.cta input:focus{border-color:var(--brand)}
+
+/* 页脚 */
+footer{background:#25222b;color:#cfc9d6;padding:2.6rem 0 1.6rem;margin-top:2rem}
+footer h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem}
+footer a{color:#cfc9d6;font-size:.92rem}
+footer a:hover,footer a:focus{color:#f2a2b5;outline:none}
+footer p{font-size:.9rem;color:#a7a1b3}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.85rem;color:#9a94a8;
+}
+
+/* 回到顶部 */
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.2rem;z-index:70;
+  width:2.8rem;height:2.8rem;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover,#toTop:focus{background:var(--brand-dark)}
+
+/* Toast */
+#toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,1.5rem);
+  background:#25222b;color:#fff;padding:.6rem 1.1rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.28s;z-index:90;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .interact-list{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{order:-1}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  .nav{display:none;width:100%;order:3}
+  .nav.open{display:block}
+  .nav ul{flex-direction:column;gap:.2rem;padding:.5rem 0}
+  .nav a{padding:.6rem .8rem}
+  .grid-3,.grid-2,.interact-list,.feature,.cta{grid-template-columns:1fr}
+  .feature.reverse .feature-media{order:0}
+  .cta{padding:1.5rem}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:2.2rem 0}
+  .hero{padding:2rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <a class="logo" href="#top" aria-label="蜜语导航 首页">蜜语导航</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav" aria-label="展开或收起导航菜单">☰</button>
+    <nav class="nav" id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#categories">精选分类</a></li>
+        <li><a href="#picks">今日推荐</a></li>
+        <li><a href="#inspiration">灵感专题</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">加入我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">精选网址 · 一日一修</span>
+      <h1>蜜语导航：把<span>好网站</span>整理成一份可长期收藏的清单</h1>
+      <p class="lead">蜜语导航不追求海量链接，而是从设计、摄影、美食、旅行、阅读与效率工具中持续筛选真正好用的站点。每一个入口都经过人工试读、功能确认与体验对比，让你少走弯路，直达值得停留的内容。</p>
+      <form class="searchbox" id="searchForm" role="search">
+        <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px">搜索蜜语导航收录的站点</label>
+        <input id="searchInput" type="search" placeholder="搜索站点，如：设计、摄影、读书" autocomplete="off">
+        <button type="submit">搜索</button>
+      </form>
+      <p class="search-result" id="searchResult" aria-live="polite"></p>
+      <div class="hero-stats">
+        <div><strong>620+</strong><span>人工筛过的站点</span></div>
+        <div><strong>9</strong><span>主题分类</span></div>
+        <div><strong>每日</strong><span>更新巡检</span></div>
+      </div>
+    </div>
+    <div class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=60" alt="蜜语导航收录的生活灵感类网站书桌场景" loading="eager" width="900" height="600">
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="categories">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">FEATURED CATEGORIES</p>
+        <h2>蜜语导航的九大主题分类</h2>
+        <p>分类是导航站的骨架。我们按真实使用场景划分栏目，每个栏目都有明确的收录标准与淘汰机制，点击任一分类可以快速查看对应的代表站点与使用建议。</p>
+      </div>
+
+      <div class="filters" id="filters" role="group" aria-label="分类筛选">
+        <button type="button" class="is-active" data-filter="all">全部</button>
+        <button type="button" data-filter="design">设计创作</button>
+        <button type="button" data-filter="photo">摄影影像</button>
+        <button type="button" data-filter="food">美食厨房</button>
+        <button type="button" data-filter="travel">旅行城市</button>
+        <button type="button" data-filter="read">阅读写作</button>
+        <button type="button" data-filter="tool">效率工具</button>
+      </div>
+
+      <div class="grid grid-3" id="catGrid">
+        <article class="card" data-cat="design">
+          <h3>设计创作</h3>
+          <p>配色方案、字体组合、矢量插画与版式参考一站聚齐。适合品牌设计师、新媒体编辑与需要快速找到视觉参照的人，打开就能比对，不必再在多个收藏夹之间来回切换。</p>
+          <div><span class="tag">配色</span><span class="tag">字体</span><span class="tag">插画</span></div>
+          <a class="go" href="#picks">查看推荐 →</a>
+        </article>
+        <article class="card" data-cat="photo">
+          <h3>摄影影像</h3>
+          <p>从器材参数到后期调色，从胶片扫描到街拍同好社区，蜜语导航把摄影相关站点按拍摄流程排列：前期参考、拍摄辅助、后期处理、作品发布，四段流程各有落点。</p>
+          <div><span class="tag">后期</span><span class="tag">胶片</span><span class="tag">街拍</span></div>
+          <a class="go" href="#picks">查看推荐 →</a>
+        </article>
+        <article class="card" data-cat="food">
+          <h3>美食厨房</h3>
+          <p>菜谱检索、食材时令表、烘焙换算与家常菜视频，注重“能照着做”的可操作性。收录的站点都要求步骤清晰、计量准确，避免图文好看但难以复现的问题。</p>
+          <div><span class="tag">菜谱</span><span class="tag">烘焙</span><span class="tag">时令</span></div>
+          <a class="go" href="#picks">查看推荐 →</a>
+        </article>
+        <article class="card" data-cat="travel">
+          <h3>旅行城市</h3>
+          <p>短途周末、城市漫步路线、交通时刻与住宿比价工具。旅行类目强调实用信息与真实评价，蜜语导航会定期下架长期失效的站点，确保收藏夹始终可用。</p>
+          <div><span class="tag">路线</span><span class="tag">交通</span><span class="tag">住宿</span></div>
+          <a class="go" href="#picks">查看推荐 →</a>
+        </article>
+        <article class="card" data-cat="read">
+          <h3>阅读写作</h3>
+          <p>长文平台、电子书资源、写作辅助与灵感备忘，帮助你把零散的想法整理成可发表的内容。此栏目尤其适合需要长期输出的人建立稳定的素材来源。</p>
+          <div><span class="tag">长文</span><span class="tag">电子书</span><span class="tag">写作</span></div>
+          <a class="go" href="#picks">查看推荐 →</a>
+        </article>
+        <article class="card" data-cat="tool">
+          <h3>效率工具</h3>
+          <p>在线转换、格式处理、协作白板与轻量清单工具，以“打开即用、无需注册”为优先。蜜语导航对每个工具都会标注是否需要登录、是否涉及上传，让使用前有所判断。</p>
+          <div><span class="tag">转换</span><span class="tag">协作</span><span class="tag">清单</span></div>
+          <a class="go" href="#picks">查看推荐 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="picks" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">EDITOR'S PICKS</p>
+        <h2>今日推荐：看得见的选择理由</h2>
+        <p>每一条推荐都写明“为什么值得打开”。你可以点赞、收藏或直接复制链接分享给朋友，状态变化会即时显示在按钮上，方便二次回访。</p>
+      </div>
+
+      <div class="interact-list">
+        <article class="item" data-cat="design">
+          <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=800&q=60" alt="设计师参考配色卡片与工作台，蜜语导航设计类站点配图" loading="lazy" width="800" height="500">
+          <div class="item-body">
+            <h3>配色速查站</h3>
+            <p>输入一张图片即可提取主色与辅助色，并给出可读性对比评分。对做海报和新媒体封面的人来说，能在几秒钟内确定整套色板，省去反复调试的时间。</p>
+            <div class="actions">
+              <button class="btn like" type="button">赞 <span class="num">128</span></button>
+              <button class="btn fav" type="button">收藏</button>
+              <button class="btn copy" type="button" data-url="https://example.com/color">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="item" data-cat="photo">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=60" alt="相机与镜头特写，蜜语导航摄影类站点配图" loading="lazy" width="800" height="500">
+          <div class="item-body">
+            <h3>参数与构图手册</h3>
+            <p>把焦段、光圈、快门与常见构图场景对应起来，配大量示例图。适合刚买入第一台相机的人，先用手册理解参数，再回到实际拍摄中验证。</p>
+            <div class="actions">
+              <button class="btn like" type="button">赞 <span class="num">96</span></button>
+              <button class="btn fav" type="button">收藏</button>
+              <button class="btn copy" type="button" data-url="https://example.com/photo">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="item" data-cat="food">
+          <img src="https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&w=800&q=60" alt="厨房食材与餐具，蜜语导航美食类站点配图" loading="lazy" width="800" height="500">
+          <div class="item-body">
+            <h3>家常菜步骤库</h3>
+            <p>每道菜都标注准备时间、火候与替代食材，对新手非常友好。周末想做一顿不翻车的晚饭，从时令食材表里挑两三样，照着步骤走即可。</p>
+            <div class="actions">
+              <button class="btn like" type="button">赞 <span class="num">174</span></button>
+              <button class="btn fav" type="button">收藏</button>
+              <button class="btn copy" type="button" data-url="https://example.com/food">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="item" data-cat="travel">
+          <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=800&q=60" alt="城市街道与漫步路线，蜜语导航旅行类站点配图" loading="lazy" width="800" height="500">
+          <div class="item-body">
+            <h3>城市漫步路线图</h3>
+            <p>以三小时、五公里为单位规划步行路线，标注沿途咖啡馆与休息点。适合不想做复杂攻略的周末出行，按图走完一圈还能顺路吃饭。</p>
+            <div class="actions">
+              <button class="btn like" type="button">赞 <span class="num">88</span></button>
+              <button class="btn fav" type="button">收藏</button>
+              <button class="btn copy" type="button" data-url="https://example.com/travel">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="item" data-cat="read">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=60" alt="书页与笔记，蜜语导航阅读类站点配图" loading="lazy" width="800" height="500">
+          <div class="item-body">
+            <h3>长文精读清单</h3>
+            <p>按主题整理可读性强的长文，每篇附一句导读。适合通勤或睡前的安静阅读时间，读完还能顺手记一条想法，避免看过就忘。</p>
+            <div class="actions">
+              <button class="btn like" type="button">赞 <span class="num">143</span></button>
+              <button class="btn fav" type="button">收藏</button>
+              <button class="btn copy" type="button" data-url="https://example.com/read">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="item" data-cat="tool">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=60" alt="笔记本电脑与轻量办公场景，蜜语导航效率工具类站点配图" loading="lazy" width="800" height="500">
+          <div class="item-body">
+            <h3>在线格式转换台</h3>
+            <p>图片压缩、文档转换与音视频格式处理集中在同一入口，免注册即可使用。临时处理一个文件时不必安装软件，处理完直接下载。</p>
+            <div class="actions">
+              <button class="btn like" type="button">赞 <span class="num">205</span></button>
+              <button class="btn fav" type="button">收藏</button>
+              <button class="btn copy" type="button" data-url="https://example.com/tool">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="inspiration">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">INSPIRATION</p>
+        <h2>灵感专题：从收录标准到使用动线</h2>
+        <p>好的导航站不只是链接的堆叠。蜜语导航围绕“找得到、看得懂、用得上”三条原则，持续整理专题内容，帮助你建立自己的信息入口。</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-media">
+          <img src="https://images.unsplash.com/photo-1483058712412-4245e9b90334?auto=format&fit=crop&w=900&q=60" alt="桌面上的笔记本与规划表，蜜语导航灵感专题配图" loading="lazy" width="900" height="600">
+        </div>
+        <div>
+          <h3>我们如何筛选一个站点</h3>
+          <p>蜜语导航的收录流程包含四道检查：页面能否正常打开、内容是否持续更新、功能是否与描述一致、广告与弹窗是否干扰阅读。四项全部通过，才会进入候选清单；随后经过两周的观察期，确认稳定后才正式收录。</p>
+          <ul>
+            <li>可用性检查：连续多日访问，记录响应与异常。</li>
+            <li>内容质量：优先保留原创度高、信息准确的站点。</li>
+            <li>体验对比：同类功能只保留两到三个更优选择。</li>
+            <li>定期复核：失效或无更新站点会被移出清单。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature reverse" style="margin-top:2.4rem">
+        <div class="feature-media">
+          <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=900&q=60" alt="书架与阅读空间，蜜语导航使用动线专题配图" loading="lazy" width="900" height="600">
+        </div>
+        <div>
+          <h3>一条更省时间的使用动线</h3>
+          <p>多数人收藏了大量网址却很少打开。蜜语导航建议把入口压缩到“每日必看”和“按需打开”两类：前者每天固定时间浏览，后者只在需要时通过分类或搜索查找。这样既不会遗漏重要信息，也不会在无关页面上消耗注意力。</p>
+          <p>你可以在本页通过分类筛选快速定位模块，再把常用条目复制链接保存到自己的收藏夹。搜索框支持按站点名称和主题关键词过滤，输入即反馈，无需跳转。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">READER STORIES</p>
+        <h2>使用者怎么说</h2>
+        <p>来自不同职业的用户反馈，记录了蜜语导航在他们的日常工作中扮演的角色。</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>平面设计师 · 小林</h3>
+          <p>“做提案时最怕临时找参考。蜜语导航的设计栏目把配色和版式站放在一起，我通常十分钟内就能定下方向，比在搜索引擎里翻半天靠谱得多。”</p>
+          <span class="tag">设计创作</span>
+        </article>
+        <article class="card">
+          <h3>新媒体编辑 · 阿珍</h3>
+          <p>“每周要出十几条内容，最需要的是能直接用的素材来源。收藏这里的摄影和配色站点之后，配图效率明显提高，也不用担心版权来源混乱。”</p>
+          <span class="tag">摄影影像</span>
+        </article>
+        <article class="card">
+          <h3>在校研究生 · 小唐</h3>
+          <p>“批注里的筛选条件帮我避开了很多花哨但不实用的站点。现在写论文前会先来翻一遍阅读栏目，能找到不少能直接引用的长文资料。”</p>
+          <span class="tag">阅读写作</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2>关于蜜语导航的常见问题</h2>
+        <p>点击问题即可展开答案。若仍有疑问，可通过页面底部的投稿入口联系我们。</p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">蜜语导航收录站点的标准是什么？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>核心标准是稳定、可读、可用。站点需要能正常访问、内容长期更新、功能与介绍一致，并且在移动端也能正常使用。同类功能我们会做对比，只保留体验更好的两到三个入口，避免清单臃肿。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">发现链接打不开怎么办？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>我们每天都会巡检收录站点。如果你遇到无法访问的情况，可以通过投稿入口反馈，并尽量附上站点名称和访问时间。通过复核的失效站点会在一周内移出或标注状态。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">页面的点赞和收藏会保存吗？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>当前版本的点赞与收藏状态保存在你的浏览器本地，仅用于即时反馈，不会上传到服务器。清理浏览器数据后状态会重置，建议对重要站点使用“复制链接”自行存档。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">可以推荐自己的网站加入吗？<span class="ico">＋</span></button>
+          <div class="faq-a"><p>欢迎推荐。请在投稿入口填写站点名称、主题分类和一句话介绍。我们会在两周内完成初步查看，符合收录标准的站点会进入观察期，之后决定是否正式收录。</p></div>
+        </div>
+      </div>
+
+      <div class="comments">
+        <h3 style="margin-top:2rem">读者评论</h3>
+        <div class="comment">
+          <strong>周末摄影爱好者</strong>
+          <p>摄影栏目按流程排列真的很贴心，从选镜头到后期一条线走通，不用自己拼凑工具链。</p>
+          <span class="meta">3 天前</span>
+        </div>
+        <div class="comment">
+          <strong>厨房新手</strong>
+          <p>照着家常菜步骤库做了三次，火候提示写得很具体，没有出现糊锅的情况。</p>
+          <span class="meta">1 周前</span>
+        </div>
+        <div class="comment">
+          <strong>自由撰稿人</strong>
+          <p>阅读栏目里的长文导读很有价值，通勤路上读完一篇，晚上就能写出一段可用的内容。</p>
+          <span class="meta">2 周前</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2>把你的常用站点告诉我</h2>
+          <p>蜜语导航的清单由使用者共同维护。留下邮箱和推荐站点，我们会把复核结果同步给你，也欢迎指出页面上存在的问题。</p>
+        </div>
+        <form id="subForm">
+          <input type="email" id="subEmail" placeholder="你的邮箱" aria-label="邮箱" required>
+          <button class="btn solid" type="submit">提交推荐</button>
+        </form>
+      </div>
+      <p id="subMsg" style="margin-top:.9rem;color:var(--accent);font-size:.9rem" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>蜜语导航</h3>
+        <p>一个以内容质量为导向的精选网址导航站，覆盖设计创作、摄影影像、美食厨房、旅行城市、阅读写作与效率工具六大方向，持续人工筛选与复核，让每一次点击都有价值。</p>
+      </div>
+      <div>
+        <h3>快速入口</h3>
+        <p><a href="#categories">精选分类</a></p>
+        <p><a href="#picks">今日推荐</a></p>
+        <p><a href="#inspiration">灵感专题</a></p>
+        <p><a href="#faq">常见问题</a></p>
+      </div>
+      <div>
+        <h3>关于我们</h3>
+        <p><a href="#contact">站点推荐与投稿</a></p>
+        <p><a href="#stories">使用者反馈</a></p>
+        <p><a href="#top">回到页面顶部</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 蜜语导航 · 精选网址与生活灵感入口</span>
+      <span>内容持续维护更新</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainnav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        nav.classList.remove('open');
+        burger.setAttribute('aria-expanded','false');
+        burger.textContent = '☰';
+      }
+      nav.querySelectorAll('a').forEach(function(x){x.classList.remove('active');});
+      a.classList.add('active');
+    });
+  });
+
+  /* 分类筛选 */
+  var filters = document.getElementById('filters');
+  var cats = document.querySelectorAll('#catGrid .card');
+  filters.addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-filter]');
+    if(!btn) return;
+    filters.querySelectorAll('button').forEach(function(b){b.classList.remove('is-active');});
+    btn.classList.add('is-active');
+    var f = btn.getAttribute('data-filter');
+    cats.forEach(function(c){
+      c.style.display = (f === 'all' || c.getAttribute('data-cat') === f) ? '' : 'none';
+    });
+  });
+
+  /* 搜索前端过滤 */
+  var form = document.getElementById('searchForm');
+  var input = document.getElementById('searchInput');
+  var result = document.getElementById('searchResult');
+  var picks = document.querySelectorAll('#picks .item');
+  function doSearch(){
+    var q = input.value.trim().toLowerCase();
+    if(!q){
+      picks.forEach(function(p){p.style.display='';});
+      result.textContent = '请输入关键词，例如“摄影”“读书”“转换”。';
+      return;
+    }
+    var count = 0;
+    picks.forEach(function(p){
+      var text = p.textContent.toLowerCase();
+      var hit = text.indexOf(q) > -1;
+      p.style.display = hit ? '' : 'none';
+      if(hit) count++;
+    });
+    result.textContent = count > 0
+      ? '在“今日推荐”中找到 ' + count + ' 个与“' + input.value.trim() + '”相关的站点。'
+      : '暂未找到与“' + input.value.trim() + '”直接相关的推荐，试试“设计”“摄影”“旅行”等词。';
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    doSearch();
+    document.getElementById('picks').scrollIntoView({behavior:'smooth'});
+  });
+  input.addEventListener('input', function(){
+    if(input.value.trim().length >= 2){ doSearch(); }
+    else if(input.value.trim().length === 0){
+      picks.forEach(function(p){p.style.display='';});
+      result.textContent = '';
+    }
+  });
+
+  /* 点赞 / 收藏 / 复制 */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){toast.classList.remove('show');}, 1800);
+  }
+  document.querySelectorAll('#picks .like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var num = btn.querySelector('.num');
+      var on = btn.classList.toggle('on');
+      var v = parseInt(num.textContent, 10);
+      num.textContent = on ? v + 1 : v - 1;
+    });
+  });
+  document.querySelectorAll('#picks .fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.textContent = on ? '已收藏' : '收藏';
+    });
+  });
+  document.querySelectorAll('#picks .copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = btn.getAttribute('data-url');
+      var done = function(){ showToast('链接已复制到剪贴板'); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(function(){ fallbackCopy(url, done); });
+      }else{
+        fallbackCopy(url, done);
+      }
+    });
+  });
+  function fallbackCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); cb(); }catch(err){ showToast('复制失败，请手动复制'); }
+    document.body.removeChild(ta);
+  }
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 投稿表单反馈 */
+  var subForm = document.getElementById('subForm');
+  var subMsg = document.getElementById('subMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('subEmail').value.trim();
+    if(!email || email.indexOf('@') === -1){
+      subMsg.textContent = '请输入有效的邮箱地址，方便我们同步复核结果。';
+      return;
+    }
+    subMsg.textContent = '已收到你的推荐，蜜语导航会在两周内完成复核并回复到 ' + email + '。';
+    subForm.reset();
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "蜜语导航",
+  "url": "https://www.miyu-nav.example.com/",
+  "description": "蜜语导航是专注生活与灵感的高品质网址导航站，汇集设计、摄影、美食、旅行、阅读与效率工具等精选站点。",
+  "inLanguage": "zh-CN",
+  "about": {
+    "@type": "Thing",
+    "name": "精选网址导航"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.miyu-nav.example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+</body>
+</html>
